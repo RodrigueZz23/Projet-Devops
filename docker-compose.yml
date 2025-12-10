@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  jenkins:
+    build: .
+    ports:
+      - '8080:8080'
+    volumes:
+      - ./my_marvin.yml:/var/jenkins_home/casc_configs/my_marvin.yml
+      - ./job_dsl.groovy:/var/jenkins_home/job_dsl.groovy
+    environment:
+      - CASC_JENKINS_CONFIG=/var/jenkins_home/casc_configs/my_marvin.yml
+      - USER_CHOCOLATEEN_PASSWORD=password_hugo
+      - USER_VAUGIE_G_PASSWORD=password_garance
+      - USER_I_DONT_KNOW_PASSWORD=password_jeremy
+      - USER_NASSO_PASSWORD=password_nassim
